@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>預約確認文字產生器 - 啾寵空間</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e8a598;
+      --primary-dark: #c97a7e;
+      --secondary: #9db4a0;
+      --bg: #f8f5f0;
+      --card-bg: #ffffff;
+      --text-main: #4a4a4a;
+      --text-muted: #8a8884;
+      --border: #ebe5dc;
+      --shadow: 0 8px 24px rgba(74, 74, 74, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fdf6f5 0%, #f5ece9 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #e6d3d0;
+      margin-bottom: 32px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--primary-dark);
+      background: #fff;
+      border: 1px solid #e6d3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+
+    .back-link:hover { background: #fdf6f5; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fcfaf7;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #fff;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--primary-dark);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .output-area {
+      margin-top: 22px;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      background-color: #fdf6f5;
+      border: 1px dashed #e6d3d0;
+    }
+
+    .copy-hint {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-link">← 回首頁</a>
+      <h1>📝 說明：預約確認小卡</h1>
+      <p class="subtitle">填一填毛孩與預約資訊，馬上產生可以複製給飼主的訊息</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="petName">毛孩名字</label>
+        <input type="text" id="petName" placeholder="例如：麻糬">
+      </div>
+
+      <div class="form-group">
+        <label for="serviceType">預約項目</label>
+        <select id="serviceType">
+          <option value="基礎洗澡護理">基礎洗澡護理</option>
+          <option value="精緻造型美容">精緻造型美容</option>
+          <option value="溫馨安親住宿">溫馨安親住宿</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="dateTime">預約日期與時間</label>
+        <input type="text" id="dateTime" placeholder="例如：12/5 (六) 下午 2:00">
+      </div>
+
+      <div class="btn-group">
+        <button class="btn" onclick="generateText()">產生確認文字</button>
+        <button class="btn btn-secondary" onclick="copyText()">一鍵複製</button>
+      </div>
+
+      <div class="output-area">
+        <label for="outputText">產生的文字（可直接修改或複製）：</label>
+        <textarea id="outputText" readonly placeholder="點選「產生確認文字」後會出現在這裡..."></textarea>
+        <div id="copyHint" class="copy-hint"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function generateText() {
+      const petName = document.getElementById('petName').value.trim() || '毛孩';
+      const service = document.getElementById('serviceType').value;
+      const dateTime = document.getElementById('dateTime').value.trim() || '約定時間';
+
+      const msg =
+`【啾寵空間 預約確認通知 🐾】
+哈囉！已經幫「${petName}」預約好囉～
+📅 預約時間：${dateTime}
+✨ 服務項目：${service}
+
+貼心小提醒：
+・請於預約時間準時抵達，若有變動請提前通知我們。
+・期待見到可愛的${petName}！`;
+
+      document.getElementById('outputText').value = msg;
+      document.getElementById('copyHint').textContent = '';
+    }
+
+    function copyText() {
+      const textarea = document.getElementById('outputText');
+      if (!textarea.value) {
+        generateText();
+      }
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        document.getElementById('copyHint').textContent = '✅ 已複製到剪貼簿！可以直接貼到 LINE 了。';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服務與用品查詢 - 啾寵空間</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e8a598;
+      --primary-dark: #c97a7e;
+      --secondary: #9db4a0;
+      --bg: #f8f5f0;
+      --card-bg: #ffffff;
+      --text-main: #4a4a4a;
+      --text-muted: #8a8884;
+      --border: #ebe5dc;
+      --shadow: 0 8px 24px rgba(74, 74, 74, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fdf6f5 0%, #f5ece9 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #e6d3d0;
+      margin-bottom: 32px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--primary-dark);
+      background: #fff;
+      border: 1px solid #e6d3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+
+    .back-link:hover { background: #fdf6f5; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fcfaf7;
+      margin-bottom: 20px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #fff;
+    }
+
+    .info-box {
+      padding: 20px;
+      background-color: #fdf6f5;
+      border: 1px dashed #e6d3d0;
+      border-radius: 14px;
+    }
+
+    .info-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .info-desc {
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .info-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-link">← 回首頁</a>
+      <h1>🔍 查：服務與用品說明</h1>
+      <p class="subtitle">選一個想了解的項目，馬上查看詳細內容</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <label for="serviceSelect">請選擇要查詢的項目：</label>
+      <select id="serviceSelect" onchange="showInfo()">
+        <option value="bath">🛁 基礎洗澡護理</option>
+        <option value="groom">✂️ 精緻造型美容</option>
+        <option value="stay">🏡 溫馨安親住宿</option>
+        <option value="shop">🛍️ 精選寵物用品</option>
+      </select>
+
+      <div id="infoBox" class="info-box">
+        <div id="infoTitle" class="info-title"></div>
+        <div id="infoDesc" class="info-desc"></div>
+        <div id="infoNote" class="info-note"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const data = {
+      bath: {
+        title: '🛁 基礎洗澡護理',
+        desc: '包含溫和草本洗毛精雙重清潔、護毛潤絲、吹整梳毛、剪指甲、清耳朵、擠肛門腺與腳底毛修剪。',
+        note: '💡 小提醒：約需 1.5～2 小時，採一對一預約制，不關籠烘乾。'
+      },
+      groom: {
+        title: '✂️ 精緻造型美容',
+        desc: '包含基礎洗澡護理全套，加上全身手剪或電剪造型修剪、臉部修圓與個人化造型設計。',
+        note: '💡 小提醒：約需 2.5～3.5 小時，歡迎帶喜歡的造型照片來討論！'
+      },
+      stay: {
+        title: '🏡 溫馨安親住宿',
+        desc: '獨立乾淨的休息空間，每日專人陪伴散步與放風，並早晚透過 LINE 傳送照片或影片回報狀況。',
+        note: '💡 小提醒：入住請攜帶毛孩平常吃的飼料、預防針手冊與熟悉的小毯子。'
+      },
+      shop: {
+        title: '🛍️ 精選寵物用品',
+        desc: '店內嚴選天然無穀主食、凍乾零食、日本進口洗護用品與療癒系外出包、牽繩玩具。',
+        note: '💡 小提醒：來店美容或住宿的毛孩，購買用品享有專屬會員小優惠喔！'
+      }
+    };
+
+    function showInfo() {
+      const key = document.getElementById('serviceSelect').value;
+      const item = data[key];
+      document.getElementById('infoTitle').textContent = item.title;
+      document.getElementById('infoDesc').textContent = item.desc;
+      document.getElementById('infoNote').textContent = item.note;
+    }
+
+    showInfo();
+  </script>
+</body>
+</html>
