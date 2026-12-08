@@ -273,6 +273,151 @@
       margin: 0 auto;
     }
 
+    /* 常見問題 FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 16px 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '＋';
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+    }
+
+    .faq-item[open] summary::after {
+      content: '－';
+    }
+
+    .faq-answer {
+      padding: 0 20px 16px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    /* 線上預約表單 */
+    .booking-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      max-width: 800px;
+      margin: 0 auto 48px;
+      padding: 28px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fdfbf9;
+      color: var(--text-main);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .booking-submit {
+      background-color: var(--primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .booking-submit:hover {
+      opacity: 0.9;
+    }
+
+    .booking-result {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      background: #fdf6f5;
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+    }
+
+    .booking-result pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin: 8px 0 12px;
+      color: var(--text-main);
+    }
+
+    .copy-btn {
+      background-color: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
     /* 行動裝置響應式調整 */
     @media (max-width: 768px) {
       header {
@@ -344,6 +489,7 @@
         <a href="calc.html" class="tool-btn">🏡 算：住宿費用試算</a>
         <a href="lookup.html" class="tool-btn secondary">🔍 查：服務與用品說明</a>
         <a href="copy.html" class="tool-btn">📝 說明：預約確認小卡</a>
+        <a href="member.html" class="tool-btn secondary">🐾 會員專區</a>
       </div>
     </div>
   </header>
@@ -390,11 +536,132 @@
         </div>
       </div>
     </section>
+
+    <!-- 4. 常見問題 FAQ -->
+    <section style="margin-top: 48px;">
+      <div class="section-header">
+        <h2 class="section-title">常見問題</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>怕生、年紀大或第一次美容的毛孩可以來嗎？</summary>
+          <div class="faq-answer">可以的！我們採溫柔、不趕時間的方式，會先讓毛孩熟悉環境，視毛孩狀況分段休息，不強迫、不關籠。</div>
+        </details>
+        <details class="faq-item">
+          <summary>來美容或住宿需要準備什麼？</summary>
+          <div class="faq-answer">美容只需帶毛孩與牽繩（或外出籠）即可；住宿建議自備平時習慣吃的飼料與一件有主人氣味的小毯子，能幫助毛孩更快安心。</div>
+        </details>
+        <details class="faq-item">
+          <summary>預約後如果需要改時間或取消怎麼辦？</summary>
+          <div class="faq-answer">請於預約日前一天透過電話或 LINE（@jiuchong）通知我們，讓我們能把時段留給其他需要的毛孩。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. 線上預約表單 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">線上預約</h2>
+      </div>
+
+      <div class="booking-card">
+        <form id="bookingForm">
+          <div class="booking-grid">
+            <div class="form-group">
+              <label for="ownerName">飼主稱呼</label>
+              <input type="text" id="ownerName" placeholder="例如：林小姐" required>
+            </div>
+            <div class="form-group">
+              <label for="petName">毛孩名字與品種</label>
+              <input type="text" id="petName" placeholder="例如：球球（貴賓犬）" required>
+            </div>
+            <div class="form-group">
+              <label for="petSize">毛孩類型</label>
+              <select id="petSize">
+                <option value="小型犬">小型犬</option>
+                <option value="中大型犬">中大型犬</option>
+                <option value="貓咪">貓咪</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="serviceType">想預約的服務</label>
+              <select id="serviceType">
+                <option value="基礎洗澡">基礎洗澡</option>
+                <option value="洗澡＋剪毛">洗澡＋剪毛</option>
+                <option value="安心住宿">安心住宿</option>
+                <option value="安親照護">安親照護</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bookingDate">希望日期</label>
+              <input type="date" id="bookingDate" required>
+            </div>
+            <div class="form-group">
+              <label for="bookingTime">希望時段</label>
+              <select id="bookingTime">
+                <option value="上午 10:00–12:00">上午 10:00–12:00</option>
+                <option value="下午 13:00–16:00">下午 13:00–16:00</option>
+                <option value="傍晚 16:00–18:30">傍晚 16:00–18:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingNote">備註（例如：怕吹風機、皮膚敏感等）</label>
+            <textarea id="bookingNote" rows="2" placeholder="沒有特別狀況可留空"></textarea>
+          </div>
+
+          <button type="submit" class="booking-submit">產生 LINE 預約訊息</button>
+        </form>
+
+        <div id="bookingResult" class="booking-result">
+          <strong>📋 預約訊息已產生，複製後貼到 LINE（@jiuchong）即可完成預約：</strong>
+          <pre id="bookingText"></pre>
+          <button type="button" id="copyBookingBtn" class="copy-btn">一鍵複製訊息</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <p>© 啾寵空間 寵物美容・住宿・用品</p>
   </footer>
+
+  <script>
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingResult = document.getElementById('bookingResult');
+    const bookingText = document.getElementById('bookingText');
+    const copyBookingBtn = document.getElementById('copyBookingBtn');
+
+    bookingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const owner = document.getElementById('ownerName').value.trim();
+      const pet = document.getElementById('petName').value.trim();
+      const size = document.getElementById('petSize').value;
+      const service = document.getElementById('serviceType').value;
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('bookingTime').value;
+      const note = document.getElementById('bookingNote').value.trim() || '無';
+
+      bookingText.textContent =
+        `您好，我想預約「啾寵空間」：\n` +
+        `• 飼主：${owner}\n` +
+        `• 毛孩：${pet}（${size}）\n` +
+        `• 服務：${service}\n` +
+        `• 日期時段：${date} ${time}\n` +
+        `• 備註：${note}`;
+
+      bookingResult.style.display = 'block';
+      copyBookingBtn.textContent = '一鍵複製訊息';
+    });
+
+    copyBookingBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(bookingText.textContent).then(function () {
+        copyBookingBtn.textContent = '✅ 已複製！';
+      });
+    });
+  </script>
 
 </body>
 </html>
